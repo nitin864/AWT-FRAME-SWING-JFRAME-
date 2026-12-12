@@ -5,6 +5,8 @@ import java.awt.event.MouseEvent;
 
 public class MyPanel extends JPanel {
 
+    RedSquare redSquare = new RedSquare();
+
     private int squareX = 50;
     private int squareY = 50;
     private int squareW = 20;
@@ -29,12 +31,19 @@ public class MyPanel extends JPanel {
      }
 
      private void moveSqure(int x, int y){
+
+         // Current square state, stored as final variables
+         // to avoid repeat invocations of the same methods.
+         final int CURR_X = redSquare.getX();
+         final int CURR_Y = redSquare.getY();
+         final int CURR_W = redSquare.getWidth();
+         final int CURR_H = redSquare.getHeight();
          int OFFSET = 1;
-         if ((squareX!=x) || (squareY!=y)) {
-             repaint(squareX,squareY,squareW+OFFSET,squareH+OFFSET);
-             squareX=x;
-             squareY=y;
-             repaint(squareX,squareY,squareW+OFFSET,squareY+OFFSET);
+         if ((CURR_X!=x) || (CURR_Y!=y)) {
+             repaint(CURR_X,CURR_Y,CURR_W+OFFSET,CURR_H+OFFSET);
+             redSquare.setX(x);
+             redSquare.setY(y);
+             repaint(CURR_X,CURR_Y,CURR_W+OFFSET,CURR_H+OFFSET);
          }
      }
 
@@ -47,9 +56,7 @@ public class MyPanel extends JPanel {
 
          //drawing a text
          g.drawString("this is my custom panel", 10,20);
-         g.setColor(Color.RED);
-         g.fillRect(squareX,squareY,squareW,squareH);
-         g.setColor(Color.BLACK);
-         g.drawRect(squareX,squareY,squareW,squareH);
+
+         redSquare.paintSquare(g);
      }
 }
