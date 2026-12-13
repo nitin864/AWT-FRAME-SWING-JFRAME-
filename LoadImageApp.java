@@ -14,8 +14,8 @@ public class LoadImageApp extends JPanel {
     }
 
     public LoadImageApp(){
-        try {c
-            img = ImageIO.read(new File(("main.jpg")));
+        try {
+                img = ImageIO.read(new File(("main.jpg")));
 
         } catch (IOException e) {
             throw new RuntimeException(e);
