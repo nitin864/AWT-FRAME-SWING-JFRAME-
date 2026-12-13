@@ -15,7 +15,7 @@ public class main {
      public static void createAndShowGUI(){
          JFrame f = new JFrame("Swing paint");
          f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-         f.add(new MyPanel());
+         f.add(new LoadImageApp());
          f.pack();
          f.setVisible(true);
      }
